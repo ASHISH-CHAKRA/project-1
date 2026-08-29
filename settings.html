@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body data-page="settings">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark">🏛️</div>
+          <div>
+            <h2>CityCare</h2>
+            <p>Authority Panel</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item" href="dashboard.html"><span>📊</span> Dashboard</a>
+          <a class="nav-item" href="complaints.html"><span>🧾</span> Complaints</a>
+          <a class="nav-item" href="complaints.html?status=In%20Progress"><span>⏳</span> In Progress</a>
+          <a class="nav-item" href="complaints.html?status=Resolved"><span>✅</span> Resolved</a>
+          <a class="nav-item active" href="settings.html"><span>⚙️</span> Settings</a>
+          <button class="nav-item nav-logout" type="button" id="logoutBtn"><span>🚪</span> Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">☰</button>
+            <div>
+              <p class="page-kicker">Admin controls</p>
+              <h1>Settings</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">🔔</button>
+            <div class="admin-profile-mini">
+              <div class="avatar">AA</div>
+              <div>
+                <strong>Admin</strong>
+                <small>Authority</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="panel settings-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h3>Admin Profile</h3>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card">
+              <div class="profile-summary">
+                <div class="avatar large">AA</div>
+                <div>
+                  <h4>Authority Admin</h4>
+                  <p>City Municipal Authority</p>
+                </div>
+              </div>
+
+              <div class="profile-fields">
+                <div class="field-group">
+                  <label>Name</label>
+                  <input type="text" value="Authority Admin" />
+                </div>
+
+                <div class="field-group">
+                  <label>Email</label>
+                  <input type="email" value="admin@gmail.com" />
+                </div>
+
+                <div class="field-group">
+                  <label>Authority / Department</label>
+                  <input type="text" value="Public Works & Civic Services" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h4>Notification Preferences</h4>
+              <label class="check-row"><input type="checkbox" checked /> New complaint alerts</label>
+              <label class="check-row"><input type="checkbox" checked /> Escalation notifications</label>
+              <label class="check-row"><input type="checkbox" checked /> Resolution updates</label>
+              <label class="check-row"><input type="checkbox" /> Weekly summary email</label>
+            </div>
+
+            <div class="settings-card wide-card">
+              <h4>Change Password</h4>
+              <div class="profile-fields">
+                <div class="field-group">
+                  <label>Current Password</label>
+                  <input type="password" placeholder="Enter current password" />
+                </div>
+                <div class="field-group">
+                  <label>New Password</label>
+                  <input type="password" placeholder="Enter new password" />
+                </div>
+                <div class="field-group">
+                  <label>Confirm Password</label>
+                  <input type="password" placeholder="Re-enter new password" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary">Update Password</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

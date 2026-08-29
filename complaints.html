@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complaints</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="complaints.css" />
+  </head>
+  <body data-page="complaints">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark">🏛️</div>
+          <div>
+            <h2>CityCare</h2>
+            <p>Authority Panel</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item" href="dashboard.html"><span>📊</span> Dashboard</a>
+          <a class="nav-item active" href="complaints.html"><span>🧾</span> Complaints</a>
+          <a class="nav-item" href="complaints.html?status=In%20Progress"><span>⏳</span> In Progress</a>
+          <a class="nav-item" href="complaints.html?status=Resolved"><span>✅</span> Resolved</a>
+          <a class="nav-item" href="settings.html"><span>⚙️</span> Settings</a>
+          <button class="nav-item nav-logout" type="button" id="logoutBtn"><span>🚪</span> Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">☰</button>
+            <div>
+              <p class="page-kicker">Public services</p>
+              <h1>Complaints</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">🔔</button>
+            <div class="admin-profile-mini">
+              <div class="avatar">AA</div>
+              <div>
+                <strong>Admin</strong>
+                <small>Authority</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="panel complaints-panel">
+          <div class="panel-header stack-head">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>Manage and track public complaints</h2>
+            </div>
+
+            <div class="toolbar">
+              <div class="search-wrap">
+                <span>🔎</span>
+                <input id="searchInput" type="search" placeholder="Search complaint, location, or ID" aria-label="Search complaints" />
+              </div>
+            </div>
+          </div>
+
+          <div class="filters" aria-label="Complaint filter">
+            <button class="filter-btn active" type="button" data-filter="All">All</button>
+            <button class="filter-btn" type="button" data-filter="Pending">Pending</button>
+            <button class="filter-btn" type="button" data-filter="In Progress">In Progress</button>
+            <button class="filter-btn" type="button" data-filter="Resolved">Resolved</button>
+          </div>
+
+          <div id="complaintsState" class="state-wrap"></div>
+
+          <div class="table-wrap complaints-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Problem</th>
+                  <th>Photo</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="complaintsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="api.js"></script>
+    <script src="complaints.js"></script>
+  </body>
+</html>

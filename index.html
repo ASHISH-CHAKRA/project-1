@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authority Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-card" aria-label="Authority login panel">
+        <div class="brand-block">
+          <div class="brand-icon">🏛️</div>
+          <div>
+            <p class="eyebrow">CityCare</p>
+            <h1>Authority Login</h1>
+          </div>
+        </div>
+
+        <p class="login-subtitle">Login to manage public complaints</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="admin@gmail.com" autocomplete="email" required />
+          </div>
+
+          <div class="field-group">
+            <div class="field-row">
+              <label for="password">Password</label>
+              <a href="#" class="link-muted">Forgot Password?</a>
+            </div>
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          </div>
+
+          <div id="loginError" class="form-message error" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="demo-box">
+          <p class="demo-title">Demo credentials</p>
+          <p>Email: <strong>admin@gmail.com</strong></p>
+          <p>Password: <strong>123456</strong></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+.complaints-panel {
+  padding: 22px 20px 10px;
+}
+
+.complaints-table-wrap {
+  margin-top: 8px;
+}
+
+.complaints-table-wrap table {
+  min-width: 860px;
+}
+
+@media (max-width: 820px) {
+  .complaints-panel {
+    padding: 18px 12px 8px;
+  }
+}

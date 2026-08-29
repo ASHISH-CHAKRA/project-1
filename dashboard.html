@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authority Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-box">
+          <div class="brand-mark">🏛️</div>
+          <div>
+            <h2>CityCare</h2>
+            <p>Authority Panel</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="dashboard.html"><span>📊</span> Dashboard</a>
+          <a class="nav-item" href="complaints.html"><span>🧾</span> Complaints</a>
+          <a class="nav-item" href="complaints.html?status=In%20Progress"><span>⏳</span> In Progress</a>
+          <a class="nav-item" href="complaints.html?status=Resolved"><span>✅</span> Resolved</a>
+          <a class="nav-item" href="settings.html"><span>⚙️</span> Settings</a>
+          <button class="nav-item nav-logout" type="button" id="logoutBtn"><span>🚪</span> Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open sidebar">☰</button>
+            <div>
+              <p class="page-kicker">Overview</p>
+              <h1>Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">🔔</button>
+            <div class="admin-profile-mini">
+              <div class="avatar">AA</div>
+              <div>
+                <strong>Admin</strong>
+                <small>Authority</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="welcome-banner">
+          <div>
+            <p class="page-kicker">Welcome back</p>
+            <h2>Welcome back, Authority 👋</h2>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Complaint statistics">
+          <article class="stat-card primary">
+            <div class="stat-icon">📈</div>
+            <div>
+              <p>Total Complaints</p>
+              <h3 id="totalComplaintsCard">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card warning">
+            <div class="stat-icon">⏳</div>
+            <div>
+              <p>Pending</p>
+              <h3 id="pendingComplaintsCard">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card info">
+            <div class="stat-icon">🔧</div>
+            <div>
+              <p>In Progress</p>
+              <h3 id="inProgressComplaintsCard">0</h3>
+            </div>
+          </article>
+
+          <article class="stat-card success">
+            <div class="stat-icon">✅</div>
+            <div>
+              <p>Resolved</p>
+              <h3 id="resolvedComplaintsCard">0</h3>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Operations</p>
+              <h3>Recent Complaints</h3>
+            </div>
+            <a class="text-link" href="complaints.html">View all</a>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Problem</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentComplaintsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalRoot"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
